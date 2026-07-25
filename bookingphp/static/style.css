@@ -1,0 +1,265 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    color: #333;
+    padding: 20px;
+    padding-bottom: 95px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ===================================================
+   DARK MODE STYLES
+   =================================================== */
+body.dark-mode {
+    background-color: #121212;
+    color: #f1f1f1;
+}
+
+body.dark-mode .search-card,
+body.dark-mode .results-container,
+body.dark-mode .section-card,
+body.dark-mode .bottom-nav {
+    background-color: #1e1e1e;
+    color: #f1f1f1;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+body.dark-mode .top-bar, 
+body.dark-mode h2, 
+body.dark-mode h3,
+body.dark-mode label,
+body.dark-mode .route,
+body.dark-mode .stat-row p {
+    color: #f1f1f1;
+}
+
+body.dark-mode .time {
+    color: #a0aec0;
+}
+
+body.dark-mode input,
+body.dark-mode select {
+    background-color: #2a2a2a;
+    color: #f1f1f1;
+    border-color: #444;
+}
+
+body.dark-mode .counter-box {
+    border-color: #f1f1f1;
+    color: #f1f1f1;
+}
+
+body.dark-mode .flight-card {
+    background-color: #2a2a2a;
+    border-color: #3d3d3d;
+}
+
+body.dark-mode .flight-card.booked {
+    background-color: #143820;
+    border-color: #22c55e;
+}
+
+body.dark-mode .pill-btn {
+    background-color: #2a2a2a;
+    color: #cbd5e1;
+    border-color: #444;
+}
+
+body.dark-mode .pill-btn.active {
+    background-color: #2563eb;
+    color: white;
+}
+
+body.dark-mode .setting-row {
+    border-bottom-color: #333;
+}
+
+/* ===================================================
+   GENERAL LAYOUT & COMPONENTS
+   =================================================== */
+
+.top-bar {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: bold;
+    color: #1e293b;
+}
+
+.header-with-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.title-icon { width: 26px; height: 26px; }
+
+.search-card, .results-container, .section-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 20px;
+    transition: background-color 0.3s ease;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.section-icon { width: 24px; height: 24px; }
+
+/* Filter Pills */
+.filter-pills {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+}
+
+.pill-btn {
+    flex: 1;
+    padding: 10px 6px;
+    border: 1px solid #cbd5e1;
+    background-color: #f8fafc;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pill-btn.active {
+    background-color: #2563eb;
+    color: white;
+    border-color: #2563eb;
+}
+
+/* Badges */
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+.badge-booked { background-color: #dcfce7; color: #15803d; }
+.badge-completed { background-color: #dbeafe; color: #1d4ed8; }
+.badge-cancelled { background-color: #fee2e2; color: #b91c1c; }
+
+.cancel-mini-btn {
+    margin-top: 8px;
+    padding: 5px 10px;
+    background-color: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.empty-box {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-style: italic;
+}
+
+/* Flight Cards */
+.flight-card {
+    background-color: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 15px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.flight-card.booked {
+    background-color: #f0fdf4;
+    border-color: #22c55e;
+}
+
+.route { font-size: 16px; color: #1e293b; }
+.time { font-size: 14px; color: #64748b; }
+.price { font-size: 18px; font-weight: bold; color: #2563eb; }
+.book-hint { font-size: 11px; color: #94a3b8; }
+
+/* Profile Styles */
+.avatar-section { display: flex; justify-content: center; margin-bottom: 20px; }
+.avatar-img { width: 90px; height: 90px; border-radius: 50%; border: 3px solid #2563eb; object-fit: cover; }
+.input-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+.input-row label { font-weight: 600; width: 110px; }
+.input-row input { flex: 1; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; }
+.input-with-icon { display: flex; align-items: center; flex: 1; position: relative; }
+.field-icon { width: 18px; height: 18px; position: absolute; right: 10px; }
+.save-btn { padding: 8px 14px; background-color: #2563eb; color: white; border: none; border-radius: 8px; cursor: pointer; }
+.stat-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.stat-icon { width: 22px; height: 22px; }
+.counter-box { border: 2px solid #333; padding: 2px 10px; border-radius: 6px; font-weight: bold; }
+.logout-container { margin-top: 15px; }
+.logout-btn { display: flex; align-items: center; gap: 8px; padding: 10px 18px; border: 2px solid #ef4444; background: white; color: #ef4444; font-weight: bold; border-radius: 10px; cursor: pointer; }
+.logout-icon { width: 18px; height: 18px; }
+
+/* Settings Layout */
+.setting-row { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #e2e8f0; }
+.row-label { display: flex; align-items: center; gap: 15px; flex: 1; }
+.settings-select { padding: 6px 10px; border-radius: 8px; border: 1px solid #cbd5e1; }
+.setting-icon { width: 22px; height: 22px; }
+
+/* Custom Toggle Switch */
+.switch { position: relative; display: inline-block; width: 46px; height: 24px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; }
+.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .4s; }
+input:checked + .slider { background-color: #2563eb; }
+input:checked + .slider:before { transform: translateX(22px); }
+.slider.round { border-radius: 24px; }
+.slider.round:before { border-radius: 50%; }
+
+/* Input / Form Rules */
+.input-group { display: flex; flex-direction: column; margin-bottom: 15px; }
+.input-group label { font-weight: 600; margin-bottom: 6px; color: #475569; }
+.input-group select, .input-group input { padding: 12px 15px; border: 2px solid #e2e8f0; border-radius: 12px; font-size: 15px; outline: none; }
+.search-btn { width: 100%; padding: 14px; background-color: #2563eb; color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-icon { width: 18px; height: 18px; }
+
+/* Bottom Navigation */
+.bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #64748b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+}
+
+.nav-icon { width: 22px; height: 22px; margin-bottom: 4px; }
+.nav-item.active { color: #2563eb; font-weight: bold; }
